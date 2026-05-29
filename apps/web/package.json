@@ -15,7 +15,7 @@
     "gen:api": "openapi-typescript http://localhost:8000/openapi.json -o src/api/schema.gen.ts"
   },
   "dependencies": {
-    "@tanstack/react-query": "5.51.23",
+    "@tanstack/react-query": "5.100.14",
     "@whiteboard/shared": "workspace:*",
     "konva": "9.3.14",
     "ky": "1.5.0",
