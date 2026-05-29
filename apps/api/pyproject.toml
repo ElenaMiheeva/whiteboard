@@ -34,7 +34,7 @@ dev = [
     "testcontainers[postgres,redis]>=4.7,<5",
     "schemathesis>=3.36,<4",
     "ruff>=0.6,<1",
-    "mypy>=1.11,<2",
+    "mypy>=1.11,<3",
     "types-redis>=4.6,<5",
 ]
 
