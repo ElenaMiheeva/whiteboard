@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1.7
 
 # ============== базовый слой с зависимостями ==============
-FROM python:3.12-slim AS base
+FROM python:3.14-slim AS base
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -29,7 +29,7 @@ EXPOSE 8000
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
 
 # ============== prod ==============
-FROM python:3.12-slim AS prod
+FROM python:3.14-slim AS prod
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
