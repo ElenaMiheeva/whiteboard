@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Цветовые токены. Tailwind ссылается на них через rgb(var(--c-*) / <alpha-value>),
+   поэтому значения — БЕЗ rgb(), просто три числа через пробел. */
+:root {
+  --c-bg: 248 250 252;        /* slate-50  — фон страницы */
+  --c-panel: 255 255 255;     /* белый — карточки */
+  --c-accent: 124 58 237;     /* violet-600 */
+  --c-fg: 15 23 42;           /* slate-900 — основной текст */
+  --c-muted: 100 116 139;     /* slate-500 — второстепенный текст */
+  --c-subtle: 71 85 105;      /* slate-600 — кнопки/иконки */
+  --c-line: 226 232 240;      /* slate-200 — рамки */
+  --c-canvas: 248 250 252;    /* slate-50 — фон доски (paper) */
+  color-scheme: light;
+}
+
+.dark {
+  --c-bg: 11 13 18;           /* почти-чёрный */
+  --c-panel: 20 24 34;        /* slate-900 */
+  --c-accent: 139 92 246;     /* violet-500 — чуть ярче в тёмной */
+  --c-fg: 241 245 249;        /* slate-100 */
+  --c-muted: 148 163 184;     /* slate-400 */
+  --c-subtle: 203 213 225;    /* slate-300 */
+  --c-line: 30 41 59;         /* slate-800 */
+  --c-canvas: 2 6 23;         /* slate-950 — фон доски */
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  @apply bg-bg text-fg;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-white hover:opacity-90 disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply btn text-subtle hover:bg-line/60 hover:text-fg;
+  }
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700;
+  }
+  .input {
+    @apply w-full rounded-md border border-line bg-panel px-3 py-2 text-sm
+           text-fg placeholder:text-muted
+           focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent;
+  }
+  .label {
+    @apply mb-1 block text-xs font-medium uppercase tracking-wider text-muted;
+  }
+  .card {
+    @apply rounded-lg border border-line bg-panel p-4 shadow-sm;
+  }
+}

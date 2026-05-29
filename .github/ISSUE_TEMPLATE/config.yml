@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Вопрос или обсуждение
+    url: https://github.com/<owner>/<repo>/discussions
+    about: Используйте Discussions для вопросов и идей без явного баг-репорта.

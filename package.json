@@ -1,0 +1,16 @@
+{
+  "name": "whiteboard",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@9.6.0",
+  "scripts": {
+    "lint": "pnpm -r --if-present lint",
+    "test": "pnpm -r --if-present test",
+    "build": "pnpm -r --if-present build",
+    "dev:web": "pnpm --filter @whiteboard/web dev",
+    "gen:api": "pnpm --filter @whiteboard/web gen:api"
+  },
+  "devDependencies": {
+    "prettier": "3.3.3"
+  }
+}

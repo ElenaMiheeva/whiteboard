@@ -1,0 +1,92 @@
+# Локальный dev-стек.
+# Использование: `make up` из корня репо.
+# Не использовать в продакшене — там Yandex Compute Cloud + Managed Postgres + Managed Redis
+# (см. docs/07_deployment.md).
+
+x-postgres-user: &postgres_user ${POSTGRES_USER:-whiteboard}
+x-postgres-password: &postgres_password ${POSTGRES_PASSWORD:-whiteboard}
+x-postgres-db: &postgres_db ${POSTGRES_DB:-whiteboard}
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: *postgres_user
+      POSTGRES_PASSWORD: *postgres_password
+      POSTGRES_DB: *postgres_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U whiteboard -d whiteboard"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7.4-alpine
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  mailhog:
+    image: mailhog/mailhog:latest
+    restart: unless-stopped
+    ports:
+      - "1025:1025"   # SMTP
+      - "8025:8025"   # web UI
+
+  api:
+    build:
+      context: ../apps/api
+      dockerfile: Dockerfile
+      target: dev
+    restart: unless-stopped
+    env_file:
+      - ../.env
+    environment:
+      # переопределяем DATABASE_URL и REDIS_URL, чтобы они смотрели на сервисы docker, а не localhost
+      DATABASE_URL: postgresql+asyncpg://whiteboard:whiteboard@postgres:5432/whiteboard
+      REDIS_URL: redis://redis:6379/0
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../apps/api:/code
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/healthz"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+
+  web:
+    image: node:20-alpine
+    working_dir: /code/apps/web
+    restart: unless-stopped
+    env_file:
+      - ../.env
+    ports:
+      - "5173:5173"
+    volumes:
+      - ../:/code
+      - web_node_modules:/code/apps/web/node_modules
+    command: sh -c "corepack enable && pnpm install && pnpm dev --host 0.0.0.0"
+    depends_on:
+      api:
+        condition: service_started
+
+volumes:
+  pgdata:
+  web_node_modules:

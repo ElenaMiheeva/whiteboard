@@ -1,0 +1,21 @@
+# Глобальный owner на всё.
+# Подкорректируйте под реальные команды (например, @org/backend, @org/frontend).
+*                       @owner
+
+# Backend
+/apps/api/              @owner
+/apps/api/app/realtime/ @owner
+/apps/api/alembic/      @owner
+
+# Frontend
+/apps/web/              @owner
+/packages/shared/       @owner
+
+# Инфра и CI
+/infra/                 @owner
+/.github/               @owner
+/Makefile               @owner
+
+# Документация
+/docs/                  @owner
+/README.md              @owner
