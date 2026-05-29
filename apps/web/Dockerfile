@@ -30,7 +30,7 @@ ENV VITE_WS_URL=$VITE_WS_URL
 RUN pnpm build
 
 # ============== runtime: nginx static ==============
-FROM nginx:1.27-alpine AS runtime
+FROM nginx:1.31-alpine AS runtime
 
 # non-root user уже есть в образе (nginx group), но переключение требует
 # правок прав на /var/cache/nginx и /var/run — оставляем дефолтный для простоты,
